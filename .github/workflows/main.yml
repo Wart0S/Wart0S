@@ -1,37 +1,62 @@
-name: Generate Snake
+name: Redraw the city
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
-  workflow_dispatch: 
+    - cron: "17 21 * * *" # every night, 00:17 in Türkiye
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/main.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: city
+  cancel-in-progress: false
+
 jobs:
-  build:
+  draw:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: Platane/snk@v3
-        id: snake-gif
-        with:
-          github_user_name: wart0s
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+      # Files uploaded through the website can land in the root. Move them into their folders.
+      - name: Tidy up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p assets scripts
+          for f in city.mjs city.template.svg city-mobile.template.svg; do
+            if [ -f "$f" ]; then git mv -f "$f" "scripts/$f"; fi
+          done
+          for f in city keelson litra sovira; do
+            for v in "$f.svg" "$f-mobile.svg"; do
+              if [ -f "$v" ]; then git mv -f "$v" "assets/$v"; fi
+            done
+          done
+          if [ -f main.yml ]; then git rm -q main.yml; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Move files into folders"
+            git push origin HEAD:main
+          fi
+
+      - name: Draw
+        run: node scripts/city.mjs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
 
-      - run: git status
-
-      - name: Push changes
-        uses: ad-m/github-push-action@master
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: master
-          force: true
-
-      - uses: crazy-max/ghaction-github-pages@v3.1.0
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save
+        run: |
+          git add assets
+          if git diff --cached --quiet; then
+            echo "No change tonight."
+            exit 0
+          fi
+          git commit -m "Redraw the city"
+          git pull --rebase origin main
+          git push origin HEAD:main
