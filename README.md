@@ -1,51 +1,37 @@
-<p align="center">
-  <img src="https://wallpaperaccess.com/full/5927911.gif" width="100%" height="350" style="object-fit: cover;" />
-</p>
-
-<h1 align="center">I'm WartoS</h1>
-<h3 align="center">A self-driven Full-Stack Developer from Turkey, dedicated to building scalable web applications and exploring cybersecurity.</h3>
-
-<p align="center"> 
-  <img src="https://komarev.com/ghpvc/?username=wart0s&label=Profile%20views&color=0e75b6&style=flat" alt="wart0s" /> 
-</p>
-
-
-
----
-
-### 🤝 Connect with me:
-<p align="left">
-<a href="https://twitter.com/enesyjlmaz" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/twitter.svg" alt="enesyjlmaz" height="30" width="40" /></a>
-<a href="https://linkedin.com/in/enes-yılmaz-240819320" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="enes-wartos-yılmaz" height="30" width="40" /></a>
-<a href="https://instagram.com/enesyjlmaz" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="enesyjlmaz" height="30" width="40" /></a>
-</p>
-
-### 🛠 Languages and Tools:
-<p align="left"> 
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> 
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/>
-<img src="https://cdn.worldvectorlogo.com/logos/django.svg" alt="django" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/>
-<img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/>
-</p>
-
-### 📊 GitHub Stats:
-<p align="center">
-  <img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=wart0s&show_icons=true&locale=en&layout=compact&theme=tokyonight" alt="wart0s" />
-  <img align="center" src="https://github-readme-stats.vercel.app/api?username=wart0s&show_icons=true&locale=en&theme=tokyonight" alt="wart0s" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=wart0s&theme=tokyonight" alt="wart0s" />
-</p>
-
-
-<p align="center">
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/output/github-contribution-grid-snake.svg">
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/Wart0S/Wart0S/output/github-contribution-grid-snake.svg">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/city-mobile.svg">
+    <img src="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/city.svg" width="100%" alt="Enes Yılmaz. I build software for ports, fuel stations and film nights. A night city by the water: a Keelson crane moves containers, a Litra station reads licence plates and SOVIRA is an outdoor cinema.">
   </picture>
 </p>
+
+<sub>Every lit window is a day I pushed code in the last 12 months. The city redraws itself every night.</sub>
+
+<p>
+  <a href="https://github.com/Wart0S/keelson">
+    <picture>
+      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/keelson-mobile.svg">
+      <img src="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/keelson.svg" width="100%" alt="Keelson. Runs a container terminal from gate to ship. It picks a slot for every box and shows why. 38% fewer extra moves than my previous algorithm, in simulation. Node.js, React, PostgreSQL, WebGL2, Python.">
+    </picture>
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/Wart0S/litra">
+    <picture>
+      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/litra-mobile.svg">
+      <img src="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/litra.svg" width="100%" alt="Litra. Reads the licence plate, takes the payment and unlocks the pump for that car only. 29 forced crashes, 21 network cuts in testing. Every cent still added up. Node.js, React, Python, ONNX, SQLite.">
+    </picture>
+  </a>
+</p>
+
+<p>
+  <a href="https://play.google.com/store/apps/details?id=com.sovira.app">
+    <picture>
+      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/sovira-mobile.svg">
+      <img src="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/sovira.svg" width="100%" alt="SOVIRA. Keep track of every film and series you watch, rate them and share with friends. Live on Google Play. React Native, Expo, TypeScript, Supabase.">
+    </picture>
+  </a>
+</p>
+
+[LinkedIn](https://linkedin.com/in/enes-y%C4%B1lmaz-240819320) &nbsp;&nbsp; [Email](mailto:enesyjlmaz@gmail.com)
