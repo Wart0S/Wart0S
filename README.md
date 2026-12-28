@@ -1,37 +1,62 @@
-<p>
-  <picture>
-    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/city-mobile.svg">
-    <img src="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/city.svg" width="100%" alt="Enes Yılmaz. I build software for ports, fuel stations and film nights. A night city by the water: a Keelson crane moves containers, a Litra station reads licence plates and SOVIRA is an outdoor cinema.">
-  </picture>
-</p>
+name: Redraw the city
 
-<sub>Every lit window is a day I pushed code in the last 12 months. The city redraws itself every night.</sub>
+on:
+  schedule:
+    - cron: "17 21 * * *" # every night, 00:17 in Türkiye
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/main.yml"
 
-<p>
-  <a href="https://github.com/Wart0S/keelson">
-    <picture>
-      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/keelson-mobile.svg">
-      <img src="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/keelson.svg" width="100%" alt="Keelson. Runs a container terminal from gate to ship. It picks a slot for every box and shows why. 38% fewer extra moves than my previous algorithm, in simulation. Node.js, React, PostgreSQL, WebGL2, Python.">
-    </picture>
-  </a>
-</p>
+permissions:
+  contents: write
 
-<p>
-  <a href="https://github.com/Wart0S/litra">
-    <picture>
-      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/litra-mobile.svg">
-      <img src="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/litra.svg" width="100%" alt="Litra. Reads the licence plate, takes the payment and unlocks the pump for that car only. 29 forced crashes, 21 network cuts in testing. Every cent still added up. Node.js, React, Python, ONNX, SQLite.">
-    </picture>
-  </a>
-</p>
+concurrency:
+  group: city
+  cancel-in-progress: false
 
-<p>
-  <a href="https://play.google.com/store/apps/details?id=com.sovira.app">
-    <picture>
-      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/sovira-mobile.svg">
-      <img src="https://raw.githubusercontent.com/Wart0S/Wart0S/main/assets/sovira.svg" width="100%" alt="SOVIRA. Keep track of every film and series you watch, rate them and share with friends. Live on Google Play. React Native, Expo, TypeScript, Supabase.">
-    </picture>
-  </a>
-</p>
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
 
-[LinkedIn](https://linkedin.com/in/enes-y%C4%B1lmaz-240819320) &nbsp;&nbsp; [Email](mailto:enesyjlmaz@gmail.com)
+      # Files uploaded through the website can land in the root. Move them into their folders.
+      - name: Tidy up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p assets scripts
+          for f in city.mjs city.template.svg city-mobile.template.svg; do
+            if [ -f "$f" ]; then git mv -f "$f" "scripts/$f"; fi
+          done
+          for f in city keelson litra sovira; do
+            for v in "$f.svg" "$f-mobile.svg"; do
+              if [ -f "$v" ]; then git mv -f "$v" "assets/$v"; fi
+            done
+          done
+          if [ -f main.yml ]; then git rm -q main.yml; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Move files into folders"
+            git push origin HEAD:main
+          fi
+
+      - name: Draw
+        run: node scripts/city.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+
+      - name: Save
+        run: |
+          git add assets
+          if git diff --cached --quiet; then
+            echo "No change tonight."
+            exit 0
+          fi
+          git commit -m "Redraw the city"
+          git pull --rebase origin main
+          git push origin HEAD:main
